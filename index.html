@@ -30,7 +30,6 @@ main{max-width:1120px;margin:0 auto;padding:54px 22px}.hero{text-align:center;ma
 <section id="features" class="features"><div class="feature">📝<b>Text to Video</b><p>Transform written ideas into cinematic video scenes.</p></div><div class="feature">🖼️<b>Image to Video</b><p>Animate an image with AI-powered motion.</p></div><div class="feature">🎞️<b>Story Studio</b><p>Plan multi-scene stories and movie concepts.</p></div></section>
 </main><footer id="about">© 2026 GLOBAL AI • Imagine it. Create it.</footer>
 <script>
-function generate(){const p=document.getElementById('prompt').value.trim();const s=document.getElementById('status');const preview=document.getElementById('preview');if(!p){s.textContent='Please write a description of the video first.';return;}s.textContent='Your prompt is ready. AI generation is not connected in this prototype yet.';preview.innerHTML='<div><div class="icon">🧠</div><strong>Prompt prepared</strong><span style="display:block;margin-top:8px;max-width:360px">'+escapeHtml(p)+'</span><span style="display:block;margin-top:12px;color:#a99aff">Connect an AI video backend to render this video.</span></div>';}
+async function generate(){const p=document.getElementById("prompt")?.value||"";const data=await runGenerateVideo({prompt:p});console.log(data);}
 function escapeHtml(t){return t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-</script>
-</body></html>
+const API_URL="https://global-ai-api.malamaim25.workers.dev/api/generate-video";async function runGenerateVideo({prompt,duration="5s",aspectRatio="16:9",imageUrl=""}){const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,duration,aspect_ratio:aspectRatio,model:"fal-ai/fast-svd",...(imageUrl?{image_url:imageUrl}:{})})});const data=await res.json();if(!res.ok)throw new Error(data.error||`Request failed (${res.status})`);return data;}</script></body></html>
