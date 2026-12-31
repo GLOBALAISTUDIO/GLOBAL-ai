@@ -30,6 +30,30 @@ main{max-width:1120px;margin:0 auto;padding:54px 22px}.hero{text-align:center;ma
 <section id="features" class="features"><div class="feature">📝<b>Text to Video</b><p>Transform written ideas into cinematic video scenes.</p></div><div class="feature">🖼️<b>Image to Video</b><p>Animate an image with AI-powered motion.</p></div><div class="feature">🎞️<b>Story Studio</b><p>Plan multi-scene stories and movie concepts.</p></div></section>
 </main><footer id="about">© 2026 GLOBAL AI • Imagine it. Create it.</footer>
 <script>
-async function generate(){const p=document.getElementById("prompt")?.value||"";const data=await runGenerateVideo({prompt:p});console.log(data);}
+const API_URL = "https://global-ai-api.malamaim25.workers.dev/api/generate-video";
+async function generate() {
+  const promptEl = document.getElementById("prompt");
+  const preview = document.querySelector("#studio .card:last-child, .preview, [id*='preview']");
+  const prompt = (promptEl?.value || "").trim();
+  if (!prompt) return alert("Please describe your video first.");
+  if (preview) preview.innerHTML = "<p>Generating video...</p>";
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt, duration: "5s", aspect_ratio: "16:9", model: "fal-ai/fast-svd" })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+    const url = data.video?.url || data.url || data.output?.url || "";
+    if (preview) {
+      preview.innerHTML = url
+        ? `<video src="${url}" controls autoplay loop style="width:100%;border-radius:12px;"></video>`
+        : `<pre style="white-space:pre-wrap;font-size:12px;">${JSON.stringify(data, null, 2)}</htmlatch (err) {
+    if (preview) preview.innerHTML = `<p style="color:#f87171;">Failed: ${err.message}</p>`;
+  }
+}
+</script>
+
 function escapeHtml(t){return t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-const API_URL="https://global-ai-api.malamaim25.workers.dev/api/generate-video";async function runGenerateVideo({prompt,duration="5s",aspectRatio="16:9",imageUrl=""}){const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,duration,aspect_ratio:aspectRatio,model:"fal-ai/fast-svd",...(imageUrl?{image_url:imageUrl}:{})})});const data=await res.json();if(!res.ok)throw new Error(data.error||`Request failed (${res.status})`);return data;}</script></body></html>
+const API_URL="https://global-ai-api.malamaim25.workers.dev/api/generate-video";async function runGenerateVideo({prompt,duration="5s",aspectRatio="16:9",imageUrl=""}){const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,duration,aspect_ratio:aspectRatio,model:"fal-ai/fast-svd",...(imageUrl?{ima</script></body></html>
