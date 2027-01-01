@@ -43,7 +43,7 @@ async function generate() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ prompt, duration: "5s", aspect_ratio: "16:9", model: "fal-ai/fast-svd" })
     });
-    const data = await res.json();
+    const data = await res.jsonurl
     if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
     const url = data.video?.url || data.url || data.output?.url || "";
     if (preview) {
